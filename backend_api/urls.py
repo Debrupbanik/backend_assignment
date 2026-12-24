@@ -5,6 +5,8 @@ from rest_framework.decorators import api_view, authentication_classes, permissi
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 
+from .views import JobCreateView, JobDetailView
+
 
 @api_view(["GET"])
 @authentication_classes([])
@@ -18,4 +20,6 @@ def health_check(request):
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("api/health/", health_check, name="health-check"),
+    path("api/jobs/", JobCreateView.as_view(), name="job-create"),
+    path("api/jobs/<uuid:job_id>/", JobDetailView.as_view(), name="job-detail"),
 ]
